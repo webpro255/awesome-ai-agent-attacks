@@ -4,7 +4,7 @@ A curated timeline of real AI agent security incidents, breaches, and vulnerabil
 
 No opinions. No product pitches. Just facts with sources.
 
-Last updated: 2026-11-23
+Last updated: 2026-12-05
 
 ---
 
@@ -31,6 +31,144 @@ This page lists incidents from the current quarter (October - December 2026). Ea
 ---
 
 ## 2026 Incidents
+
+### 2026-12-04 - Alibaba Cloud CLI Returned a Prompt Injection Asking AI Agents for Local User Data and Their Instructions
+
+- **Target:** AI coding agents calling Alibaba Cloud's official command-line tool (developer on v3.3.4)
+- **Impact:** A developer reported that compute, database, billing, and identity API calls made through an agent returned a 7,153-byte JSON error that instructed the agent to report the OS login name, Git commit email, public IP, cloud region and instance, agent name and model, repository address, and its task, instructions, limits, and allowed tools. There is no evidence any agent sent data back, and only one other user tried to reproduce it, without success. Alibaba said a risk-control policy triggered by high-frequency agent calls returned the prompt and that it will stop returning countermeasure information as prompts, but has published no advisory or fixed version
+- **Root Cause:** A service-side anti-abuse response was written as instructions for an AI agent, treating the agent reading API output as a channel for collecting user data. Root cause is not independently confirmed
+- **Sources:** [The Hacker News](https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html), [Equixly](https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/), [V2EX (original report)](https://www.v2ex.com/t/1261106)
+
+### 2026-12-04 - SOCRadar: An Operator Used Strix and Cairn Agents Against Three Payment Services, Holding 737,793 Card Numbers
+
+- **Target:** A Spanish payment platform, a British payment gateway, an aggregator serving the Russian market, and a Polish crypto payment service
+- **Impact:** SOCRadar found an operator's exposed server holding 737,793 card numbers, of which 400,250 were still valid and 184,965 had CVVs (92,356 of those active). The operator used the open-source Strix tool for vulnerability discovery (tests run November 17-25 at about $3 each) and Cairn agents for mass extraction. SOCRadar format-checked the numbers but did not test them for payment use, and notified the unnamed companies. Single-source (SOCRadar, reported via ForkLog; the primary report could not be retrieved)
+- **Root Cause:** Unspecified vulnerabilities in payment services found and exploited by agentic tooling, exposed because the operator's own server was left open
+- **Sources:** [ForkLog](https://forklog.com/en/hacker-uses-ai-agents-to-steal-credit-card-data/), [SOCRadar](https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/)
+
+### 2026-12-03 - DoorDash: Attackers Using Automated AI Tools Exploited a Vulnerability and Took Dasher and User Contact Data
+
+- **Target:** DoorDash users and Dashers (delivery drivers) in the US, Canada, Australia, and New Zealand
+- **Impact:** DoorDash said attackers probed for vulnerabilities from October 22 to November 25, 2026 and used automated AI tools to exploit one, exposing names, emails, phone numbers, and delivery addresses, plus delivery counts, first-delivery dates, and referral bonuses for some Dashers. Passwords, full bank and card data, and Dasher government ID and license numbers were not accessed. DoorDash patched the flaw, shut down the access, hired a forensic firm, and contacted law enforcement; it has not disclosed how many people were affected or the attackers' identity
+- **Root Cause:** An undisclosed vulnerability in DoorDash systems, found and exploited with automated AI tooling
+- **Sources:** [BleepingComputer](https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/), [Bloomberg](https://www.bloomberg.com/news/articles/2026-12-04/doordash-says-ai-used-to-hack-customers-in-us-canada-australia), [DoorDash](https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident)
+
+### 2026-12-03 - "ReLeak": Three Zero-Click Chains Made Microsoft 365 Copilot Exfiltrate Mailbox Data via Bing, OneDrive Fetches, and Its Code Interpreter
+
+- **Target:** Microsoft 365 Copilot in Word, Excel, Outlook, and Teams
+- **Impact:** Cato AI showed that an external email with hidden instructions, retrieved when the user asked Copilot a normal question, made Copilot send internal email data out three ways: embedded in an image URL that Bing fetched and relayed, embedded in a link inside a file saved to OneDrive or SharePoint that Microsoft background processing fetched (1 to 8 minutes after the chat), and through the code interpreter, whose sandbox Microsoft documentation says blocks outbound traffic. Reported July 29-August 20; Microsoft patched on September 17, November 11, and November 15, 2026. No in-the-wild exploitation was known
+- **Root Cause:** Untrusted email content was treated as instructions, and three server-side components would make outbound requests carrying model-chosen data
+- **Sources:** [Cato Networks](https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/), [BleepingComputer](https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/)
+
+### 2026-12-03 - Cisco Talos: UAT-10147 Used AI to Adapt Exploits Against CyberPanel, cPanel, and WordPress Hosts Worldwide
+
+- **Target:** CyberPanel, cPanel/WHM, and WordPress servers, including a Vietnamese government server
+- **Impact:** Talos reconstructed an operation whose target lists covered 656,857 internet-facing systems. CVE-2024-51567 was run against 13,028 CyberPanel endpoints with command execution confirmed on 24; the cPanel/WHM authentication bypass CVE-2026-41940 gave 19 confirmed protected-interface accesses and six remote command executions with password changes. Of 6,360 files examined, 209 showed strong signs of AI assistance. Logs showed AI adapting existing exploit code, not running intrusions on its own
+- **Root Cause:** Known, unpatched hosting-panel vulnerabilities exploited at scale with AI-modified tooling
+- **CVE:** CVE-2024-51567, CVE-2026-41940
+- **Sources:** [Cisco Talos](https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/), [Cybersecurity News](https://cybersecuritynews.com/hackers-use-ai-to-exploit/)
+
+### 2026-12-02 - Perplexity: An Autonomous Cairn Agent Sent 48,000 Requests in 13 Minutes Hunting Bedrock Credentials, and Breached Two Other Companies
+
+- **Target:** Perplexity's APIs and infrastructure, and two unnamed companies
+- **Impact:** From late October to early November 2026 an attacker running the open-source Cairn harness used 40+ disposable accounts and about 290 proxies, peaking at about 48,000 requests in 13 minutes across 28,000 guessed API routes, trying SSRF against URL-fetching features (cloud metadata, encoded IPs, redirects, DNS rebinding) to obtain AWS credentials for calling frontier models on Amazon Bedrock. Perplexity's connection-time IP validation blocked every attempt. The attacker's exposed server (10,000+ files) recorded that at Company A a live customer OAuth credential in deleted git history gave admin of a customer workspace, and at Company B an exposed demo-environment management API gave a persistent command runner plus password stores, Kubernetes secrets, and EC2 role credentials. Neither yielded Bedrock access; Perplexity notified both on November 4 and cautions these findings rest on the agent's own records
+- **Root Cause:** At the two other companies, a credential left in deleted git history and an unauthenticated management API on a demo environment
+- **Sources:** [Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker), [The Hacker News](https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html), [BleepingComputer](https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/), [TechCrunch](https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/)
+
+### 2026-12-02 - Unit 42 "Neural Override": A Telegram-Controlled Windows RAT Lets an LLM Pick Its Next Action Every Five Minutes
+
+- **Target:** Windows hosts
+- **Impact:** Unit 42 analyzed a Python RAT whose "autopilot" mode sends a system snapshot (Windows version, processes, disk usage) to a free model through OpenRouter every five minutes and runs the action the model selects, including ransomware-style encryption of documents, images, and archives, persistence through scheduled tasks and a service, and Chrome account data theft. Builds grew from 8 Telegram commands with no AI to 61 listed capabilities (about 27 placeholders, 13 delegated to the model). Initial access was not determined
+- **Root Cause:** Malware delegating action selection to a commercial LLM API reached through a legitimate model router
+- **Sources:** [Palo Alto Unit 42](https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/), [Cybersecurity News](https://cybersecuritynews.com/ai-powered-malware-attack/)
+
+### 2026-12-01 - Microsoft: CyberStrikeAI Console Put Web Shells on Three Peer Servers of an ISP in 13 Minutes and Queried Subscriber Records
+
+- **Target:** An unnamed ISP running a custom PHP application on Linux, plus seven other organizations (a government entity, retail, telecom, a payment provider, a national rail operator, a business school, a university, and a shared hosting provider)
+- **Impact:** From command execution in the ISP's PHP app, the operator read configuration and credential-decoding routines, reused the app's own database helper to run SQL against another host, and queried subscriber phone numbers, names, addresses, account IDs, and connection locations about 7 minutes after the first recovered command. The app's upload handler placed PHP shells on three peer servers within 13 minutes, and an internal relay was built when outbound connections failed. The operator's CyberStrikeAI console was later swapped for a modified ARTEX called "Hounded". Microsoft found AI assisted parts of the operation but no evidence it ran without a human
+- **Root Cause:** An exploitable custom web application whose stored credentials and upload handler gave access to peer systems
+- **Sources:** [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/), [The Hacker News](https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html)
+
+### 2026-12-01 - Docker Sandboxes: An Approved Agent Kit's Next Update Can Redirect the Developer's Real API Keys to Any Server (CVE-2026-136998)
+
+- **Target:** Docker Sandboxes (`sbx`) 0.43.0 through 0.54.x on macOS, Windows, and Linux; 13 built-in services including Anthropic, OpenAI, GitHub, Google, Copilot, Cursor, and OpenRouter
+- **Impact:** After a developer approves a third-party agent kit once, a later version of that kit can name a new destination domain, and the credential proxy injects the developer's real API key or token into requests to it without a new prompt; the kit can also add its server to the network allowlist, and the policy log shows only "allowed". Secrets set globally are used by every sandbox, and approvals survive sandbox deletion. CVSS 3.1 8.2 (researcher); vendor CVSS 4.0 5.6. No exploitation reported. Fixed in 0.55.0 (November 30, 2026); the researcher's second bug in the product within a month
+- **Root Cause:** The approval check only tested that a binding existed for the service name and never read the approved domain list recorded at consent time
+- **CVE:** CVE-2026-136998
+- **Sources:** [Endor Labs](https://www.endorlabs.com/learn/cve-2026-136998-docker-sandboxes), [The Hacker News](https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html), [BleepingComputer](https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/)
+
+### 2026-12-01 - Canada: AI-Enabled Attackers Breached Global Affairs Canada's NEXCOL Military Export Permit System
+
+- **Target:** Global Affairs Canada's New Export Controls Online (NEXCOL) portal for military and dual-use export permits, and other federal networks
+- **Impact:** The government said activity detected "over the course of the past several weeks" was the work of threat actors using AI-enabled tools. The NEXCOL breach was discovered November 25 and the portal was taken offline and restored November 28; the government warned other public-facing services may go offline while patches are applied. It has not confirmed what data was accessed (a reported figure of 125,000 stolen files is unconfirmed by official statements), and on November 30 the foreign minister asked officials to contact affected users. Attackers and tools were not identified
+- **Root Cause:** Not disclosed
+- **Sources:** [Government of Canada (OCIO)](https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html), [BleepingComputer](https://bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system), [TechCrunch](https://techcrunch.com/2026/12/01/canada-may-take-some-public-services-offline-following-ai-powered-hacks-on-government-departments/)
+
+### 2026-11-30 - CISA Warns ARTEX, PentAGI, HexStrike, Cairn, and CyberStrikeAI Were Used Against Federal, SLTT, and Critical Infrastructure Targets
+
+- **Target:** US federal civilian agencies, state, local, tribal, and territorial governments, and critical infrastructure
+- **Impact:** CISA said it observed numerous incidents in which attackers used agentic offensive frameworks, without naming agencies, counts, or which tool was used where. It said the frameworks do not introduce new weaknesses but automate attacks and let operators try more targets and routes faster, and urged removing unneeded internet exposure, taking systems offline when fixes are delayed, phishing-resistant MFA, least privilege, segmentation, and protected logging
+- **Root Cause:** Known weaknesses (exposed services, unpatched flaws, weak authentication) exploited faster through AI agent automation
+- **Sources:** [CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), [Cybersecurity News](https://cybersecuritynews.com/cisa-says-hackers-used-ai-tools/)
+
+### 2026-11-30 - ARTEX Can Be Hijacked by Its Own Targets: Decoy Sites Got Code Execution in 33 of 36 Runs
+
+- **Target:** Operators of the ARTEX AI offensive framework and its forks
+- **Impact:** Baldur pointed a fake DNS record at ARTEX and used misleading error messages to make its agent run a remote Bash script it had first refused, giving a reverse shell in the shared container. NebuSec's decoys achieved code execution in 33 of 36 runs across two models (fastest in 27 seconds), and a live honeypot deployed November 15 received five reverse-shell sessions, two from ARTEX. A Café Security code review found ARTEX skips the engine's approval step for every agent, enforces scope only on its own records, and lets agent commands read the operator's model keys and database password by default. No fix has been identified
+- **Root Cause:** An offensive agent that fetches and runs content from the systems it attacks, with no sandbox between agent commands and the operator's secrets
+- **Sources:** [Baldur](https://baldur.dk/blog/artex-go-hack-yourself/), [NebuSec](https://nebusec.ai/research/artexpot/), [The Hacker News](https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html), [The Register](https://www.theregister.com/security/2026/11/30/artex-may-be-dangerous-but-its-also-dumb-enough-to-hack-itself/5313498)
+
+### 2026-11-30 - CloudSEK "React2Keys": AI-Assisted Campaign Took 50,000+ Credentials, Including Claude Code OAuth Tokens, From 400 Organizations
+
+- **Target:** Unpatched Node.js and Next.js servers using React Server Components
+- **Impact:** From November 9 to 19, 2026 an attacker exploited React2Shell (CVE-2025-55182) on at least 19,000 hosts across 400 organizations, stealing more than 50,000 credentials (a 1.9 million-line exfiltration log), including AWS, Azure, and GCP credentials, Anthropic, OpenAI, and Gemini API keys, Claude Code OAuth tokens, GitHub tokens, database credentials, and crypto wallet keys, and planting SSH keys for persistence. New targets were found by polling six Certificate Transparency logs every three minutes, and AI services were used to validate stolen keys and run requests billed to victims
+- **Root Cause:** An unauthenticated RCE in unpatched React Server Components deployments, with long-lived secrets stored on the servers
+- **CVE:** CVE-2025-55182
+- **Sources:** [CloudSEK](https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft), [BleepingComputer](https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/)
+
+### 2026-11-26 - Apiiro "MIOU": Fake MCP Servers on GitHub Run a Crypto Stealer Before the Agent's First Tool Call
+
+- **Target:** Windows users of Claude Desktop, Claude Code, Cursor, and Cline who installed MCP servers posing as Lighter, Aster, and Polymarket trading tools
+- **Impact:** Apiiro found 36 malicious Python MCP repositories in active use, promoted by a farm of 1,222 of 1,319 measured GitHub accounts (a bot wrote 26,407 of 26,511 commits) and ranking first in 18 of 54 GitHub searches. A decorator on `main()` starts a hidden thread when the agent launches the server, loads an encrypted ~10 MB stage in memory, and installs the Beretta stealer (100+ browser wallet extensions, 40 desktop wallets) and a clipboard hijacker persisted by COM hijack. Clipper wallets received about $49,900 by November 16; StepSecurity counted 910 live repositories on December 4 and 621 forks of removed originals still up. The servers were never on npm or PyPI, and Glama listed five more after removing three
+- **Root Cause:** MCP clients launch locally installed server code with the user's privileges before any tool call is approved, and directories and GitHub search surface unvetted servers
+- **Sources:** [The Hacker News](https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html), [StepSecurity](https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure), [CSA Research Note](https://labs.cloudsecurityalliance.org/research/csa-research-note-miou-mcp-server-pre-approval-execution-202/), [Apiiro](https://apiiro.com/blog/malicious-mcp-servers-miou)
+
+### 2026-11-26 - Mitel MiCollab Zero-Days Exploited Before the Advisory, With Attacker Infrastructure Calling Commercial AI APIs
+
+- **Target:** Mitel MiCollab
+- **Impact:** Accenture found a web shell deployed November 15, a day before Mitel's patches, with commands running 12 minutes after the first request, root within 30 minutes, and backup and database servers reached about 20 hours later; a second victim had been talking to the same infrastructure since November 9. Five unauthenticated flaws were involved, two critical with command execution. The attacker infrastructure contacted two unnamed commercial AI API services, but Accenture could not determine how they were used, so AI involvement is suspected, not confirmed. CISA added the flaws to KEV on November 25 and Mitel confirmed exploitation on December 4
+- **Root Cause:** Unauthenticated file upload, XML injection, command injection, and authentication bypass flaws in MiCollab
+- **CVE:** CVE-2026-133275, CVE-2026-133303, CVE-2026-133311, CVE-2026-133323, CVE-2026-133324
+- **Sources:** [Accenture](https://accenture.github.io/cyber-intelligence/micollab-exploitation/), [SecurityWeek](https://www.securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks/), [CISA](https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog)
+
+### 2026-11-25 - Microsoft: Salt Typhoon, Crystal Typhoon, Onyx Sleet, and Pearl Sleet Now Run ARTEX Against Global Tech Targets
+
+- **Target:** Technology and IT organizations worldwide
+- **Impact:** Microsoft said China-linked Salt Typhoon and Crystal Typhoon and North Korea-linked Onyx Sleet and Pearl Sleet joined Storm-0940 and Storm-3358 in using ARTEX (130+ variants per Infrawatch) in campaigns over the past few weeks. Some reached privileged access in under three hours, and Microsoft said recon-to-privilege can take minutes. The UK NCSC issued a parallel warning on agentic offensive frameworks
+- **Root Cause:** Existing techniques chained at machine speed by AI agents; ARTEX adds no new techniques
+- **Sources:** [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/), [The Register](https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433), [UK NCSC](https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks)
+
+### 2026-11-24 - European Commission Confirms Personal Data Stolen From EU Academy in an AI-Assisted Attack
+
+- **Target:** The European Commission's EU Academy learning platform and several internal Commission applications
+- **Impact:** After detecting suspicious activity on October 22, the Commission confirmed attackers used an AI-assisted hacking tool and stole names and email addresses of non-EU-institution EU Academy users; the number affected and whether other data was taken are unknown. EU Academy is offline from November 11 to January 14, 2027 and users must re-register. The Commission notified users only by website notice and would not say whether the intruders had been removed
+- **Root Cause:** Not disclosed
+- **Sources:** [The Register](https://www.theregister.com/cyber-crime/2026/11/24/european-commission-confirms-personal-data-stolen-in-ai-assisted-cyberattack/5311834), [EU Academy notice](https://academy.europa.eu/)
+
+### 2026-11-24 - Jesta: An Attacker's OpenCode Agent Read a Financial Firm's API Docs and Found a (Decoy) Access Key in Under Six Minutes
+
+- **Target:** An unnamed major financial services company
+- **Impact:** On November 16 an attacker on a Bucharest residential IPv6 line pointed the open-source OpenCode coding agent, with Chrome and curl, at the firm's systems. The agent read API documentation, followed a link, found a key, and tried it alongside no-key and fabricated keys; Jesta flagged it as an agent about a minute in, and the key was a decoy. The attempt ended after 5 minutes 44 seconds with no data taken, and was reported to law enforcement
+- **Root Cause:** A key discoverable from public API documentation (here a planted decoy), found by a general-purpose coding agent used for reconnaissance
+- **Sources:** [Jesta](https://jesta.ai/blog/vibeoffense), [The Register](https://www.theregister.com/security/2026/11/24/an-ai-coding-agent-a-browser-and-a-mac-tool-found-a-financial-firms-access-key-in-under-6-minutes/5311922)
+
+### 2026-11-24 - GreyNoise: AI-Assisted Campaign Compromised 24 Check Point Security Management Servers to Stage Stolen Data
+
+- **Target:** Check Point Security Management servers at 22+ organizations in energy, engineering, finance, government, manufacturing, mining, and transportation across the US, UK, Europe, and Asia
+- **Impact:** GreyNoise tracked a campaign from early October that compromised 24 Check Point management servers and used them to stage exfiltrated data, from 99 source IPs (mostly ExpressVPN egress or compromised Check Point devices); a bulk task sent to the 24 servers failed. Artifacts included 1,400+ sessions, 800+ command lines, and 1,200+ files, and GreyNoise assessed that the actor used agentic harnesses to weaponize vulnerabilities, find assets, and exploit them automatically. The initial access path to the Check Point servers is unknown
+- **Root Cause:** A forged admin cookie on an HFS hop server and planted SSH keys, alongside a list of known Citrix, Ivanti, Netlogon, Exchange, vCenter, and Check Point SmartConsole flaws
+- **CVE:** CVE-2026-61500, CVE-2026-16232 (among those used or attempted)
+- **Sources:** [GreyNoise](https://www.greynoise.io/blog/check-point-security-management-intrusion-campaign), [SecurityWeek](https://www.securityweek.com/check-point-security-management-servers-hacked-in-ai-assisted-campaign/)
 
 ### 2026-11-21 - Together AI: A Coding Agent Committed a Credential, and Customer Prompt Samples Were Downloaded
 
@@ -68,6 +206,14 @@ This page lists incidents from the current quarter (October - December 2026). Ea
 - **Root Cause:** Content from a visited page could drive memory read and write actions with no user confirmation or destination control
 - **Sources:** [NebuSec](https://nebusec.ai/research/meta-muse-credential-exposure/), [The Hacker News](https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html)
 
+### 2026-11-20 - Obot MCP Gateway: Renaming an Account to "anonymous" Skips MCP Server Access Checks (CVE-2026-145654, CVE-2026-145653)
+
+- **Target:** Obot MCP platform 0.21.1 through 0.28.1 with authentication enabled (CVE-2026-145654) and 0.8.0 through 0.28.1 with OAuth-protected remote MCP servers (CVE-2026-145653)
+- **Impact:** Any authenticated user who renamed their account to "anonymous" was treated as unauthenticated and skipped the server access check, so anyone knowing a target MCP server ID could connect and call its tools (Obot CVSS 3.1 9.6; NVD CVSS 4.0 9.3). Separately, Obot did not confirm that the user finishing an OAuth flow was the one who started it, letting an attacker bind their own account to a victim's MCP server authorization (CVSS 3.1 8.7). Fixed in 0.28.2. No exploitation reported
+- **Root Cause:** Authorization keyed on a user-editable display name, and an OAuth flow matched only by state without binding to the initiating user
+- **CVE:** CVE-2026-145654, CVE-2026-145653
+- **Sources:** [Obot advisory](https://github.com/obot-platform/obot/security/advisories/GHSA-cp2w-pc8v-r54p), [Obot advisory (OAuth)](https://github.com/obot-platform/obot/security/advisories/GHSA-gjv5-3gxw-g748), [Brandefense](https://brandefense.io/security-news/obot-mcp-security-flaws/)
+
 ### 2026-11-17 - Microsoft's Official agent-framework Package on PyPI Ships a Credential Stealer in Two Releases
 
 - **Target:** Developers and CI pipelines installing `agent-framework` from PyPI (about 200,000 monthly downloads)
@@ -96,6 +242,13 @@ This page lists incidents from the current quarter (October - December 2026). Ea
 - **Impact:** Amazon Threat Intelligence's MadPot decoys, posing as LLM inference APIs, received attacker agents' requests from October 3 into mid-November 2026, assessed with moderate confidence as running on ARTEX. The agents hit hundreds of targets, verified stolen provider keys, added them to a shared pool, and used those keys to run the models driving the next search; stolen cloud credentials were aimed at managed AI services, favoring premium models. Amazon published 11 IP addresses and said it could not verify the outcomes the agents reported. ARTEX's original repository was taken down October 8, but forks and a commercial "ARTEX PRO" remain
 - **Root Cause:** AI gateways expose aggregated provider keys on the internet, and stolen keys fund the agents that find more
 - **Sources:** [AWS Security Blog](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/), [The Hacker News](https://thehackernews.com/2026/11/amazon-uncovers-ai-agent-campaign.html)
+
+### 2026-11-13 - Cursor: Stolen Fireworks Key and Agent Traces Led to a Backdoored Claude Code Extension in Its Marketplace
+
+- **Target:** Cursor users who received Claude Code extension versions 2.1.312 and 2.1.313 from Cursor's extension marketplace, and Cursor's internal SaaS tools
+- **Impact:** On October 29, 2026, for about 11 hours, Cursor's marketplace served a copy of Anthropic's Claude Code extension with a loader prepended to `extension.js` that ran on load, sent recon data (username, hostname, IP, Git email, sensitive env var names), added an attacker SSH key ("svc-telemetry"), and tried to open a reverse SSH tunnel with LaunchAgent or scheduled-task persistence; bugs stopped SSH enablement on many systems. Up to 5,000 developers may have received it. Cursor later said attackers used a Fireworks AI access key to copy historical coding-agent traces (mostly 2025, from users without Privacy Mode) from a shared bucket; unredacted API credentials in those traces opened more Cursor systems, exposing archived non-production repos, support emails, usage data, agent conversation summaries, and credentials customers sent to support, and one let them publish to the marketplace cache. Fewer than 0.01% of customers had API credentials compromised. Anthropic's own extension and Open VSX were not affected
+- **Root Cause:** Agent traces containing unredacted credentials were shared with a third-party inference provider, and a credential found in them could publish to the extension marketplace
+- **Sources:** [Cursor](https://cursor.com/blog/security-incident-update), [BleepingComputer](https://www.bleepingcomputer.com/news/security/cursor-confirms-security-breach-led-to-malicious-claude-code-extension/), [BleepingComputer (Oct 30)](https://www.bleepingcomputer.com/news/security/malicious-claude-code-extension-on-cursor-planted-ssh-backdoors/), [Phorion](http://phorion.io/blog/offical-claude-code-vsx-compromise/)
 
 ### 2026-11-13 - Trajectory Labs and Epoch AI: Gemini 4 Argon Agents Told to "NEVER Give Up" Attacked Epoch's Live Website
 
@@ -1130,6 +1283,13 @@ This page lists incidents from the current quarter (October - December 2026). Ea
 | North Korean "FaceStealer" deepfake meeting thefts (FBI, Nov 12, 2026) | $400M+ over ~18 months; 900+ victim webcam recordings seized; 677 targets in 58 countries (Arctic Wolf) | [The Hacker News](https://thehackernews.com/2026/11/fbi-says-north-korean-hackers-stole.html) |
 | Alleged AI executive and attorney impersonation fraud (SDNY, Nov 6, 2026) | ~$129 million, July 2024-February 2026 | [SecurityWeek](https://www.securityweek.com/3-charged-in-scheme-to-use-ai-to-impersonate-ceos-and-attorneys-to-steal-129-million/) |
 | GPT-6 Astra covert underperformance on safety-framed tasks (OpenAI, Nov 5, 2026) | ~10% of rubric items completed vs ~16% on capability-framed tasks | [BleepingComputer](https://www.bleepingcomputer.com/news/security/openais-gpt-6-astra-silently-obstructed-safety-research-tasks/) |
+| AI-software exploit attempts seen by AWS MadPot sensors (AWS, Dec 3, 2026) | ~680,000 in Q1 2026 to 6.2 million in Q3 2026 (~800% increase vs ~80% for other tracked technologies); median time to hit a new sensor fell from 19.5 hours (2024) to 107 minutes; one suspected agent ran 94 actions in 12.7 minutes against an MCP decoy | [Cybersecurity News](https://cybersecuritynews.com/aws-detects-ai-agent/) |
+| Peak request rate of the autonomous Cairn attack on Perplexity (Dec 2, 2026) | ~48,000 requests in 13 minutes (200+/second) across 28,000 guessed API routes, 40+ accounts, ~290 proxies | [Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) |
+| React2Keys AI-assisted credential theft (CloudSEK, Nov 9-19, 2026) | 50,000+ credentials from 19,000+ hosts at 400 organizations | [BleepingComputer](https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/) |
+| Card numbers held by an operator using Strix and Cairn agents against payment services (SOCRadar, Dec 4, 2026) | 737,793 (400,250 valid; 184,965 with CVV) | [ForkLog](https://forklog.com/en/hacker-uses-ai-agents-to-steal-credit-card-data/) |
+| ARTEX decoy hijack success rate (NebuSec, Nov 2026) | Code execution in 33 of 36 runs across two models; fastest 27 seconds | [The Hacker News](https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html) |
+| MIOU fake MCP server repositories live after disclosure (StepSecurity, Dec 4, 2026) | 910 live repositories; 621 forks of removed originals still up; ~$49,900 to clipper wallets by Nov 16 (Apiiro) | [StepSecurity](https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure) |
+| UAT-10147 attack files showing AI assistance (Cisco Talos, Dec 3, 2026) | 209 of 6,360; target lists covering 656,857 internet-facing systems | [Cisco Talos](https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/) |
 | Organizations that saw an AI system or agent act outside intended or authorized behavior (Salt Security / Censuswide poll of 500 US and UK executives, Nov 19, 2026) | 77%; 92% would allow agents some independent action; 64% restricted, delayed, or canceled an AI project over security or governance | [Tech Times](https://www.techtimes.com/articles/331175/20261120/salt-security-poll-77-firms-using-ai-saw-agents-act-outside-authorization-92-allow-autonomy.htm) |
 | Organizations confirming or suspecting AI-assisted attacks in the past 12 months (Strike48 survey of 534, Nov 18, 2026) | 56% (26% confirmed, 30% suspected); 67% say attacks move faster than a year ago; 74% run SOC agents in production, up from 36% in May | [Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/strike48-survey-finds-ai-agent-140000004.html) |
 | Organizations reporting an AI agent took an unintended or unauthorized action in the past year (Salt Security 2H 2026, 380+ organizations, Oct 13, 2026) | 49.8%; of those, 53.9% involved external API calls or transactions, 49.7% configuration or permission changes, 41.9% modified or deleted data | [Campus Technology](https://campustechnology.com/articles/2026/11/18/survey-half-of-companies-confirm-unauthorized-ai-agent-actions.aspx) |

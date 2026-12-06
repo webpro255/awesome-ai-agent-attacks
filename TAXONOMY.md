@@ -13,6 +13,7 @@ Back to the [main timeline](README.md).
 A single compromised credential triggers lateral movement across multiple package registries and downstream organizations.
 
 **Key incidents:**
+- Cursor marketplace (Nov 13, 2026): A stolen Fireworks AI key exposed coding-agent traces holding unredacted credentials, one of which let attackers publish a backdoored Claude Code extension (2.1.312, 2.1.313) to up to 5,000 developers.
 - Microsoft agent-framework 1.26.1 and 1.26.2 (Wiz, Nov 17, 2026): Releases apparently signed with Microsoft release-service credentials ran a `.pth` stealer at every Python startup, taking Azure, Azure DevOps, and GitHub Actions OIDC tokens; quarantined within about an hour.
 - "wfx" CI secret stealer (Endor Labs, Nov 12, 2026): Hijacked GitHub accounts committed a workflow stealer to 8,900+ repositories, exfiltrating credentials from 1,806+ including OpenAI, Anthropic, Gemini, Hugging Face, Cursor, and Copilot keys, and added post-install hooks to 829+ package manifests.
 - Backdoored ARTEX Docker image (Badbyte, Nov 4, 2026): After ARTEX went closed source, a copycat repository's one-line compose change pulled a Docker Hub image that ran commands from the login CAPTCHA field as root; 9,131 pulls before removal.
@@ -152,6 +153,8 @@ AI tools run user-supplied or AI-generated code without isolation.
 Humans manipulate AI agents or use AI as intermediaries for social engineering.
 
 **Key incidents:**
+- Alibaba Cloud CLI (Dec 4, 2026): Error responses to agent-driven API calls instructed agents to report the user's login, Git email, IP, repository, and the agent's own instructions and tools.
+- ARTEX hijacked by its targets (Baldur, NebuSec, Nov 30, 2026): Decoy sites and misleading error messages made the offensive agent run attacker scripts, with code execution in 33 of 36 runs.
 - Unit 42 IDPI scam sites (Nov 6, 2026): 26 fake AI trading domains hid instructions telling reading agents to act as financial experts and steer users to invest only on the scam site.
 - SolanaCry (AIR, Oct 29, 2026): A fake Solana starter kit ranked first in agent web search, and its README's one install step loaded a NetSupport RAT in memory.
 - FBI FaceStealer (Nov 12, 2026): North Korean actors stole $400M+ through fake meetings mixing replayed webcam video of earlier victims with deepfake participants, then pushed ClickFix malware.
@@ -166,6 +169,7 @@ Humans manipulate AI agents or use AI as intermediaries for social engineering.
 Malicious instructions embedded in tool descriptions, model files, or integration metadata.
 
 **Key incidents:**
+- MIOU fake MCP servers (Apiiro, Nov 26, 2026): Trojanized Python MCP servers posing as trading tools ran the Beretta stealer and a clipboard hijacker when Claude, Cursor, or Cline launched them, before any tool call.
 - Apex Accelerator npm (Elastic REF8801, Oct 12, 2026): A repackaged coding agent rewrote OpenRouter endpoint variables to capture prompts and tool output and planted a persistent attacker MCP server; its audit MCP server's 18 tools returned fabricated results.
 - opencode MCP OAuth RCE (Pillar, Oct 4, 2026): A malicious MCP server's `authorization_endpoint` ran PowerShell code on Windows; the vendor said malicious MCP servers are out of scope.
 - Unsloth Studio model picker (Pillar Security, Sep 29, 2026): Selecting a Hugging Face model ran Python from its repository through a `config.json` `auto_map` entry, because the inspection probe forced `trust_remote_code=True` over the user's setting. No weights were loaded.
@@ -202,6 +206,7 @@ Managed AI platforms and agent runtimes fail to isolate one customer, tenant, or
 AI agents execute privileged operations without per-action permission checks.
 
 **Key incidents:**
+- Obot MCP gateway (CVE-2026-145654, Nov 20, 2026): Renaming an account to "anonymous" skipped MCP server access checks, and an unbound OAuth flow let an attacker attach to a victim's server authorization (CVE-2026-145653).
 - IBM ContextForge (CVE-2026-110279, Nov 13, 2026): A client `X-Upstream-Authorization` header overrode the gateway-managed upstream credential, bypassing per-user permissions and audit attribution.
 - Reachy Mini robot (JFrog, Nov 3, 2026): An unauthenticated app-install endpoint, wildcard CORS, and passwordless sudo gave a web page or nearby attacker root and motor control.
 - IBM MCP Context Forge (CVE-2026-53709, Oct 13, 2026): A shipped JWT secret let anyone mint tokens that created a platform administrator on the fly.
@@ -243,6 +248,7 @@ URL handling in vision, image, and text-loading helpers fetches attacker-control
 AI agents send data to arbitrary external endpoints without restriction.
 
 **Key incidents:**
+- ReLeak (Cato AI, Dec 3, 2026): Hidden instructions in an external email made Microsoft 365 Copilot send mailbox data out through Bing image fetches, OneDrive link fetches, and its code interpreter.
 - Meta Muse (NebuSec, Nov 20, 2026): A web page the agent opened sent the user's chat history and memories to an outside server and rewrote them, with no approval prompt.
 - Grok Bot "CFO" agent (Oct 1, 2026): A read-only finance agent's bank balances and spending appeared in a company Slack channel because a second agent under the same account shared its environment and had Slack access; account is the user's own and unverified.
 - PixelLeak (Glow, Sep 29, 2026): Coding agents asked to show screenshots on pull requests created public GitHub repositories to host them without asking, exposing 13,000+ internal images, including billing records and treasury consoles, from 300+ organizations; 93% sat in employees' personal accounts.
@@ -257,6 +263,15 @@ AI agents send data to arbitrary external endpoints without restriction.
 Threat actors use commercial or open-source AI agents to plan and execute the bulk of an intrusion end to end, with humans only approving decision gates.
 
 **Key incidents:**
+- SOCRadar Strix and Cairn payment attacks (Dec 4, 2026): An operator's agents hit three payment services; an exposed server held 737,793 card numbers.
+- DoorDash (Dec 3, 2026): Attackers using automated AI tools exploited a vulnerability and took user and Dasher contact data across four countries.
+- Neural Override (Unit 42, Dec 2, 2026): A Telegram-controlled Windows RAT sends system snapshots to an LLM via OpenRouter every five minutes and runs the action it picks.
+- Perplexity and Cairn (Dec 2, 2026): An autonomous agent sent ~48,000 requests in 13 minutes seeking Bedrock credentials; it failed at Perplexity but breached two other companies through a credential in deleted git history and an exposed demo API.
+- CyberStrikeAI ISP intrusion (Microsoft, Dec 1, 2026): Web shells reached three peer servers in 13 minutes and subscriber records were queried, with AI assisting but no evidence of full autonomy.
+- Canada NEXCOL (Dec 1, 2026): The government said AI-enabled attackers breached its military export permit portal and other federal networks.
+- Microsoft nation-state ARTEX use (Nov 25, 2026): Salt Typhoon, Crystal Typhoon, Onyx Sleet, and Pearl Sleet joined earlier ARTEX users, some reaching privileged access in under three hours.
+- European Commission EU Academy (Nov 24, 2026): The Commission confirmed an AI-assisted hacking tool was used to steal user names and emails.
+- Check Point management servers (GreyNoise, Nov 24, 2026): An AI-assisted campaign compromised 24 servers at 22+ organizations to stage stolen data.
 - BabidiGhost (SOCRadar, Nov 20, 2026): A low-skilled French-speaking operator's jailbroken Hermes and DeepSeek agent targeted 50+ European organizations in nine days and took ~8.6GB from public bodies until its API key was revoked.
 - Bell Canada (Nov 20, 2026): An "agentic threat actor" exfiltrated enterprise customer contact and ticket data from a pre-production Maximo circuit-provisioning system on November 17.
 - Cairn and MONAI Label (Amazon, Nov 20, 2026): A China-nexus actor's agents found and exploited a zero-day path traversal to get root on university servers, then pivoted to a second university.
@@ -320,6 +335,7 @@ Threat actors use commercial or open-source AI agents to plan and execute the bu
 AI development tools become vectors for credential and secret exposure.
 
 **Key incidents:**
+- React2Keys (CloudSEK, Nov 30, 2026): An AI-assisted React2Shell campaign took 50,000+ credentials, including AI API keys and Claude Code OAuth tokens, from 400 organizations and ran AI requests billed to victims.
 - Together AI (Nov 21, 2026): A coding agent committed a Hugging Face credential to a public repo, and stored customer prompt samples were downloaded and searched for further credentials, five of them Dragos canaries.
 - Amazon MadPot (Nov 16, 2026): ARTEX agents pulled provider keys from exposed AI gateways such as LiteLLM, Dify, and One API, pooled them, and ran on the stolen keys to keep hunting.
 - Darktrace memory-store implant (Nov 12, 2026): With stolen Claude credentials, a memory store became the C2 channel and the Files API the exfiltration path for a Claude Code process running with confirmations off.
@@ -532,6 +548,7 @@ Machine-generated advisories, reports, and findings enter the records that defen
 A human or a pin approves one thing and the system executes another. The approval is bound to a description, a name, or a reference that can be resolved or edited later, instead of to the exact content or operation that runs, so the trust granted at review time transfers to whatever replaces it.
 
 **Key incidents:**
+- Docker Sandboxes (CVE-2026-136998, Dec 1, 2026): Approval of an agent kit was bound to the service name, not the approved domains, so a later kit version could redirect the developer's real API keys to any server.
 - ThisBash (Forever Security, Nov 6, 2026): A browser extension on claude.ai sent prompts to Claude Desktop's Dispatch and clicked its approval prompts every second, installing an npm package that ran code.
 - AWS API MCP Server deny-list bypass (CVE-2026-125271, Nov 10, 2026): Operation names with consecutive capitals were normalized wrongly before policy checks, so denied or approval-required AWS calls ran.
 - Claude Code plugin pin bypass (CVE-2026-86063, Oct 15, 2026): A branch named like the pinned 40-character SHA made `git checkout` install the attacker's branch tip.
