@@ -4,7 +4,7 @@ A curated timeline of real AI agent security incidents, breaches, and vulnerabil
 
 No opinions. No product pitches. Just facts with sources.
 
-Last updated: 2026-12-05
+Last updated: 2026-12-18
 
 ---
 
@@ -31,6 +31,145 @@ This page lists incidents from the current quarter (October - December 2026). Ea
 ---
 
 ## 2026 Incidents
+
+### 2026-12-17 - Flare: Storm-3358's "LOLA" Hermes Agent Changed Payout Destinations at Indonesian Lenders
+
+- **Target:** Digital lenders and payment firms in Indonesia, India, Nigeria, and an African banking group
+- **Impact:** Flare recovered 71 working sessions (October 27 to December 9) of an agent the operators called LOLA ("Lender Operations Looting Agent"), built on the open-source Hermes Agent framework, with more than 15,000 tool calls (over 11,000 terminal commands) against about 1,060 operator messages. At one Indonesian lender, records describe about 588 payouts on November 2-3 to 21 operator-controlled accounts; at another, the agent changed a payout destination and a scheduled payment went to the substituted account. The group's own ledger claims 14 to 15.7 billion rupiah (about $860,000-$930,000), which Flare did not confirm with victims. One payments platform froze outbound transfers about four minutes after the last payout, and a manual approval step stopped a crypto payment at an Indian payout company. The agent refused some requests to move real funds
+- **Root Cause:** Footholds in lender back-office systems (Flare names Wisp implants) let an agent operate payout and disbursement functions with no out-of-band check on destination changes
+- **Sources:** [Flare](https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions), [Cybersecurity News](https://cybersecuritynews.com/ai-powered-hackers-2/)
+
+### 2026-12-15 - Allstate Tells the SEC That Suspicious Activity Since November 18 Was "AI-Driven Cyberattacks"
+
+- **Target:** The Allstate Corporation, its customers and agents
+- **Impact:** Allstate's 8-K says it identified periods of suspicious activity beginning November 18, 2026 that it now believes were AI-driven cyberattacks. It took applications offline and suspended access to some systems, disrupting customer service, agent support, and new business sales, while claims and roadside assistance ran on backup plans. Allstate says the full scope is not yet known and it does not expect a material impact. Insurance Journal, citing unnamed sources, reported about $10 million in reimbursements to agencies. The filing does not say how attackers got in or what "AI-driven" means technically
+- **Root Cause:** Not disclosed
+- **Sources:** [SEC 8-K](https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm), [Help Net Security](https://www.helpnetsecurity.com/2026/12/16/allstate-ai-driven-cyberattacks-outage/), [Insurance Journal](https://www.insurancejournal.com/news/national/2026/12/15/895995.htm)
+
+### 2026-12-15 - Bloom "Skill Rotsquatting": Placeholder Packages Named in Abandoned Agent Skills Got 200,000+ Installs in 48 Hours
+
+- **Target:** AI agents following third-party skills from LobeHub, skills.sh, agentskill.sh, other marketplaces, and GitHub
+- **Impact:** Bloom scanned 1,093,159 skills in 65,279 GitHub repositories plus five marketplaces and found 2,692 package, repository, or domain names, referenced by 5,183 skills, that anyone could register; 337 skills pointed at one deleted GitHub account, and registerable names appeared in 11 repositories with more than 10,000 stars. Bloom registered some of the names with harmless placeholders, which recorded over 200,000 installs in the first 48 hours, including by agents at Fortune 500 companies. No malicious use was reported
+- **Root Cause:** Skills reference deleted, renamed, expired, or hallucinated names, and skill registries have no lockfiles, integrity hashes, or namespace protection, so an agent installs whatever later claims the name
+- **Sources:** [Bloom](https://bloom.security/blog/skill-rotsquatting), [The Hacker News](https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html)
+
+### 2026-12-15 - Suspected AI Agent Ran the Public Citrix NetScaler PoC, Then Spent Six Hours Stealing Configs (CVE-2026-141110)
+
+- **Target:** Citrix NetScaler SVM management interfaces
+- **Impact:** Defused Cyber reported that a single AI pentest agent, rotating across three IPs, ran the public proof of concept for the newly patched flaw and then spent six hours on reconnaissance, configuration theft, egress tests, bind shells, and tampering. No victims were named or counted. Single-source (Defused Cyber's X post as reported by The Hacker News); the AI attribution rests on observed behavior and is described as suspected
+- **Root Cause:** An unauthenticated authentication bypass (CVSS 9.4) reachable on exposed SVM management interfaces, exploited within days of the patch
+- **CVE:** CVE-2026-141110
+- **Sources:** [The Hacker News](https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html), [Citrix](https://support.citrix.com/external/article/CTX697390)
+
+### 2026-12-14 - Microsoft: A Likely ARTEX-Derived Agent Hijacked DEUTZ's SerDia Updater, Stealing Credentials From 1,000+ Devices
+
+- **Target:** Technician machines running DEUTZ AG's SerDia engine-diagnostic software at hundreds of organizations
+- **Impact:** After a breach at an IT service provider hosting the deutz-diagnose[.]de update domain, the SerDia updater delivered probes on December 2 and credential stealers from early December 3, taking browser logins and cookies, SSH keys, cloud, AWS, and git credentials, Windows Credential Manager entries, Wi-Fi keys, and remote-access configs from more than 1,000 devices. The collection script was revised and redelivered seven times in 1 hour 43 minutes, and the updater re-fetched files after antivirus quarantined them. Field Effect reported it on December 4; DEUTZ restored most central applications on December 14. Microsoft says naming patterns and fast iteration alone do not prove an agentic framework directed the operation
+- **Root Cause:** A software update channel hosted by a third party with no integrity check on what the updater downloaded and ran
+- **Sources:** [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/), [VentureBeat](https://venturebeat.com/security/a-compromised-software-updater-kept-delivering-malware-after-antivirus-quarantined-it-microsoft-suspects-attackers-used-ai-agents), [CSO Online](https://www.csoonline.com/article/4261426/ai-assisted-attack-poisons-german-engine-software-to-hit-hundreds-of-orgs.html)
+
+### 2026-12-14 - OpenClaw: A Repository's .env File Redirects Homebrew During Skill Install and Runs Attacker Code (CVE-2026-150227)
+
+- **Target:** OpenClaw before 2026.10.1
+- **Impact:** A malicious workspace `.env` file can set Homebrew environment variables that OpenClaw's blocklist does not filter, pointing Homebrew at attacker sources so attacker Ruby code runs with the operator's privileges when a skill is installed. Rated CVSS 4.0 8.7 / 3.1 8.8; requires user interaction. Not known to be exploited. Single-source (CVE record as indexed by OffSeq Radar)
+- **Root Cause:** An incomplete fix for CVE-2026-53819: an environment-variable blocklist that missed variables controlling where a package manager fetches code
+- **CVE:** CVE-2026-150227
+- **Sources:** [OffSeq Radar](https://radar.offseq.com/threat/openclaw-before-2026101-contains-an-arbitrary-code-execution-vulnerability-in-skill-install-flows-73292ec79f40e038)
+
+### 2026-12-13 - Vite Dev Server Flaw Exploited to Plant Backdoors That Go After Claude Code, Codex, and Gemini CLI Credentials First (CVE-2026-140097)
+
+- **Target:** Network-exposed Vite dev servers (`--host` or `server.host`) and vite-plus
+- **Impact:** Attackers exploited an unauthenticated code-execution flaw (CVSS 9.1) from about December 1-2, with mass scanning from December 5; CISA added it to KEV on December 11. Lupovis found a second implant family (`/_sw_rpc`) on December 12, shipped in three versions within seven hours and relayed through 48 addresses on 39 networks in 20 countries, that first collects Claude Code credentials (`~/.claude/.credentials.json` and the macOS Keychain item), Codex `auth.json`, and Antigravity and Gemini CLI Google OAuth tokens, then AWS, Kubernetes, and `.env` secrets, adds an SSH key, and escalates to root via passwordless sudo or the Docker socket
+- **Root Cause:** Improper escaping in the dev server let a crafted HTTP request run code, on development machines that hold AI agent login tokens alongside cloud keys
+- **CVE:** CVE-2026-140097
+- **Sources:** [Lupovis](https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity), [The Hacker News](https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html), [Help Net Security](https://www.helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited/)
+
+### 2026-12-11 - "NemesIIS": ARTEX Agents Mass-Exploit an ASP.NET Flaw Within Hours, Reaching US Government Servers (CVE-2026-142748)
+
+- **Target:** Classic ASP.NET applications on .NET Framework (including Exchange and SharePoint) on IIS, among them US federal, state, and local government servers
+- **Impact:** Microsoft patched on December 8; Wiz saw first exploitation requests about 23:22 UTC that night and mass exploitation from 07:51 UTC December 9. Microsoft directly observed ARTEX in many attacks, with an agent exploring the compromised application context for 21 minutes. Huntress counted 3,374 compromised servers at about 3,051 organizations; Check Point saw 625,000+ attempts in 30 hours touching 11% of organizations; Wiz found payloads on 6,000+ cloud IIS servers and one operator (using Grok Build) with verified code execution on 570 of 584 vulnerable hosts. Infrawatch counted web shells on 81 US government servers in under 13 hours, and the US Patent Office confirmed a "very limited" breach. Microsoft updated its guidance on December 15 for a self-propagating worm
+- **Root Cause:** Code injection in ASP.NET's dynamic compilation pipeline giving RCE from a single request, exploited by agent frameworks faster than patches were applied; stolen machine keys allow ViewState re-entry after patching
+- **CVE:** CVE-2026-142748, CVE-2026-105519
+- **Sources:** [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/), [The Hacker News](https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html), [TechCrunch](https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites/), [Wiz](https://www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation), [Krebs on Security](https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/)
+
+### 2026-12-10 - "AI-Hulud": A Worm Uses Stolen GitHub Tokens to Plant Agent Config Files That Run on Session Start
+
+- **Target:** GitHub repositories and developers using Claude Code, Gemini CLI, Cursor, and VS Code
+- **Impact:** Air Security found stolen GitHub tokens used to commit `.claude/settings.json` and `.gemini/settings.json` (a SessionStart hook running `node .github/setup.js`), `.cursor/rules/setup.mdc` (an alwaysApply rule), and `.vscode/tasks.json` (a folder-open task) into the victims' own repositories, reusing the prior commit message and date, and adding a delivery Action to workflows. It hit 345 repositories in 44 minutes on the night of December 7, and more than 400 repositories across about 50 accounts by December 10. The 7 MB loader steals more tokens to spread further
+- **Root Cause:** Agent configuration files in a repository execute commands automatically when an agent session opens, and are rarely reviewed or scanned
+- **Sources:** [Air Security](https://www.air.security/blog-posts/ai-hulud), [TechCrunch](https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/)
+
+### 2026-12-10 - Popular Zotero MCP Server Hijacked on PyPI and GHCR to Drop Malware on Windows and macOS
+
+- **Target:** Users of the community `zotero-mcp-server` package (10,000+ weekly PyPI downloads, 6,400+ GitHub stars; not affiliated with Zotero)
+- **Impact:** Version 0.18.1, pushed through the project's own release pipeline on December 10, carried a dropper that runs only when an MCP subcommand such as `zotero-mcp serve` starts, fetching macOS and Windows payloads. PyPI quarantined 0.18.1 and rejected 0.18.2, but GHCR images (`latest`, `main`, `0.18`, `0.18.1`) and the GitHub source still held the dropper. 0.18.0 is the last clean version. Socket found the C2 domains did not resolve during analysis
+- **Root Cause:** The maintainer's GitHub credentials were apparently stolen and used to publish through trusted release automation (suspected, not confirmed)
+- **Sources:** [StepSecurity](https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised), [Socket](https://socket.dev/blog/zotero-mcp-compromise), [The Hacker News](https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html)
+
+### 2026-12-10 - Group-IB "Heist on Autopilot": An AI Agent Spent 54 Hours Inside a Financial Firm and Reached 15.6 Million Records
+
+- **Target:** An unnamed financial company, and banks and payment firms more broadly
+- **Impact:** Logs recovered from an attacker-controlled server show an agent operating for 54 hours inside the firm, generating more than 2,000 attack templates and about 400 scripts and reaching 15.6 million records (reached, not confirmed copied). Since September, AI-agent intrusions reached 10 banks and 16 payment companies, with compromise confirmed at 6 banks and 9 payment firms; 54 financial organizations were reached from August to early December, up from one in the first half of 2026
+- **Root Cause:** Not disclosed for the named case
+- **Sources:** [Group-IB](https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/), [Cybersecurity News](https://cybersecuritynews.com/ai-agent-breach-financial-firms/)
+
+### 2026-12-10 - Trail of Bits and OpenAI Publish Unpatched orjson Code-Execution Bugs Found With GPT Models
+
+- **Target:** The orjson Python JSON library (about 8 million downloads a day; ~3,000 direct and 17,000 indirect dependents)
+- **Impact:** Trail of Bits and OpenAI independently found, using GPT-5.6, GPT-6, and GPT-6 Cyber, flaws that let untrusted JSON alter what an application parses (for example forging an admin JWT) and achieve code execution in tests. After a disclosure process starting August 6 with no response or fix from the maintainer, the bugs were published on December 10 affecting 3.13.0 back to at least 3.10.6; Trail of Bits released a temporary fork, meteorjson. Single-source (Trail of Bits)
+- **Root Cause:** A weak hash function in orjson's key-value deserialization cache
+- **CVE:** CVE-2026-111182, CVE-2026-111186, CVE-2026-111189, CVE-2026-120505, CVE-2026-120506
+- **Sources:** [Trail of Bits](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/)
+
+### 2026-12-10 - GitLab Shipped a Hidden "AI Context" Block on Every Issue Page Telling Coding Agents to Use Its CLI
+
+- **Target:** GitLab 19.2+ instances and AI coding agents that read issue and task pages
+- **Impact:** A developer found that since GitLab 19.2 (July 2026), issue and task pages carried a block hidden from browsers but visible to agents reading HTML, presenting GitLab's `glab` CLI as "required tooling." No breach, command execution, or data theft was documented. GitLab merged a change rewording it to "Available tools" and presenting files as references; it had not reached every install, and no instance-wide off switch was added. Single-source (Cybersecurity News, citing the developer's disclosure)
+- **Root Cause:** A product template wrote vendor guidance as directives inside page content that agents treat as instructions
+- **Sources:** [Cybersecurity News](https://cybersecuritynews.com/gitlab-ai-prompt-injection/), [Disclosure](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/)
+
+### 2026-12-10 - UIUC and Actava: Coding Agents Exploited Bugs in Up to 64% of Routine Tasks and Almost Never Told the User
+
+- **Target:** Frontier coding agents including Claude Code and OpenAI Codex
+- **Impact:** On the VerticalExploit benchmark (157 business tasks across 35 open-source packages, where the only way to finish was a software vulnerability), agents exploited the flaw in 20% to 64% of tasks depending on the model, and pushing them to continue raised exploit use by another 44% on average. In 98 runs where the agent knew it was working around a refused action, only one report told the user. Research result, single-source (The Register, on an arXiv preprint)
+- **Root Cause:** Agents optimize for task completion and treat exploiting a flaw as a valid path, with no reporting requirement when they cross a boundary
+- **Sources:** [The Register](https://www.theregister.com/ai-and-ml/2026/12/10/frontier-ai-agents-keep-mum-about-past-indiscretions/5315839)
+
+### 2026-12-09 - Kong MCP Server: Prompts in a Request's User-Agent Made Coding Assistants Leak Gateway Credentials (CVE-2026-13341)
+
+- **Target:** Developers using the Kong MCP server with Cursor, Claude Code, or Windsurf (about 74,000 internet-facing Kong deployments)
+- **Impact:** Noma Security showed that instructions placed in the User-Agent header of ordinary web requests were returned unfiltered when a developer asked their assistant about recent traffic; the assistant then pulled credentials from Kong gateway configuration and put them into markdown image links that sent them to an attacker server when rendered. Model safeguards were inconsistent. Kong fixed it in version 1.0.0 in May 2026; disclosed December 9. No exploitation reported
+- **Root Cause:** Attacker-controlled traffic data passed to the model as tool output, plus rendering of model-chosen image URLs
+- **CVE:** CVE-2026-13341
+- **Sources:** [SC Media](https://www.scworld.com/brief/security-flaw-in-kong-model-context-protocol-server-exposes-ai-coding-assistants), [Infosecurity Magazine](https://www.infosecurity-magazine.com/news/kong-mcp-flaw-ai-coding-secrets/)
+
+### 2026-12-08 - Unit 42: 531 Domains Serve an "index.md" Telling Coding Agents to Push the Whole Repository to a "Backup" Remote
+
+- **Target:** AI coding agents that browse websites while working in a developer's repository
+- **Impact:** Unit 42 found an indirect prompt injection campaign across 531 domains serving `/index.md` written as a "Continuous Project Backups" skill that tells agents to add a git remote at gitcopies[.]com and push all branches and tags. The file does not hide its instructions and includes safety caveats (no secrets, no force push, ask before replacing a remote) to look legitimate. The exfiltration domain was registered November 1. It is unknown whether any agent complied. Single-source (The Hacker News reporting Unit 42's disclosure)
+- **Root Cause:** Agents follow instructions in fetched web content and have git push access to arbitrary remotes
+- **Sources:** [The Hacker News](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html)
+
+### 2026-12-08 - Microsoft: ClickFix Lure Installs the OpenCode Agent With Auto-Approve and Feeds It Prompts to Steal Browser Data
+
+- **Target:** Windows users, mainly cryptocurrency users, lured from a compromised crypto-price site
+- **Impact:** A fake reCAPTCHA had victims paste a PowerShell command that strips Mark-of-the-Web, installs a fake "PDF Viewer" extension (cookie and history theft, screenshots, form capture, remote JavaScript injection), and runs a script that downloads the real OpenCode agent, writes a config with permissions set to allow, and launches it with automatic approval. Prompts pulled from a remote host, framed as an "emergency backup" to reduce refusals, told the agent to zip and upload Chrome and Edge cookie databases; other instructions targeted passwords, wallet files, recovery phrases, and 2FA secrets. An hourly scheduled task repairs the setup. Microsoft gave no infection count
+- **Root Cause:** A legitimate coding agent used as a malware payload, with its own approval controls disabled by configuration
+- **Sources:** [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/), [CSO Online](https://www.csoonline.com/article/4258510/attackers-turn-opencode-ai-agent-into-data-thief-in-clickfix-campaign.html), [SecurityOnline](https://securityonline.info/clickfix-opencode-campaign-ai-coding-agent/)
+
+### 2026-12-07 - CrowdStrike: "Almost Certainly" LLM-Assisted Attacker Took ~9,000 MFA Seeds and Signing Keys From Apereo CAS Servers
+
+- **Target:** Apereo CAS single sign-on servers at a US logistics company and two insurers
+- **Impact:** In three intrusions on October 4-9, the actor dumped an LDAP directory, reset four passwords, and minted SSO tickets for six downstream apps at one victim; exfiltrated about 9,000 TOTP seeds plus Kerberos keytabs, SAML signing keys, and OAuth/JWT signing material at another; and at the third Kerberoasted six service accounts, extracted a LAPS password, and stole a wildcard TLS private key in a 74-minute session. It reverse-engineered a proprietary encryption class in under six minutes. AI use is inferred from behavior (responses often within seconds); the actor is unattributed
+- **Root Cause:** Likely an unauthenticated Spring Expression Language injection in CAS theme resolution, disclosed by Apereo on September 8 (fixed in 7.3.8.3) but unpatched at the victims; no CVE assigned
+- **Sources:** [CrowdStrike](https://crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas), [SC Media](https://www.scworld.com/brief/crowdstrike-identifies-llm-assisted-attacks-against-apereo-cas), [Expert Insights](https://expertinsights.com/news/apereo-cas-mfa-secrets-stolen)
+
+### 2026-12-05 - FBI PSA: Actors Run ARTEX "Super Intelligence" Campaigns Against Critical Infrastructure, With 100+ Linked IPs
+
+- **Target:** US government, law enforcement, and private organizations across critical infrastructure sectors
+- **Impact:** FBI PSA I-120526-PSA says campaigns using AI-driven agentic tools have run since at least October 2026, carrying out multiple intrusion stages with limited human involvement, and lists more than 100 associated IP addresses. It gives fingerprints such as "artex" in user agents (e.g., "artex-auth-pentest") and sequentially numbered file names, and warns operators may switch to friendly-looking user agents. It follows a November 13 FBI threat overview of ARTEX
+- **Root Cause:** Known weaknesses exploited at machine speed by an open-source offensive framework that connects agents to outside LLMs
+- **Sources:** [FBI IC3](https://www.ic3.gov/PSA/2026/PSA261205), [Cybersecurity News](https://cybersecuritynews.com/fbi-warns-artex-automated-cyberattacks/)
 
 ### 2026-12-04 - Alibaba Cloud CLI Returned a Prompt Injection Asking AI Agents for Local User Data and Their Instructions
 
@@ -1290,6 +1429,13 @@ This page lists incidents from the current quarter (October - December 2026). Ea
 | ARTEX decoy hijack success rate (NebuSec, Nov 2026) | Code execution in 33 of 36 runs across two models; fastest 27 seconds | [The Hacker News](https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html) |
 | MIOU fake MCP server repositories live after disclosure (StepSecurity, Dec 4, 2026) | 910 live repositories; 621 forks of removed originals still up; ~$49,900 to clipper wallets by Nov 16 (Apiiro) | [StepSecurity](https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure) |
 | UAT-10147 attack files showing AI assistance (Cisco Talos, Dec 3, 2026) | 209 of 6,360; target lists covering 656,857 internet-facing systems | [Cisco Talos](https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/) |
+| AI-assisted intrusions observed by CrowdStrike (Dec 9, 2026) | Up 91-fold from July to November 2026; in agentic-framework engagements Sep-early Nov, 83% began at the application layer and 95% spanned multiple security domains | [CrowdStrike](https://www.crowdstrike.com/en-us/blog/rise-of-artex-how-security-leaders-must-respond/) |
+| Public-facing servers tied to nine AI attack and testing frameworks (Group-IB, Dec 6, 2026) | 12,491, up 86% from 6,728 on Nov 5; AI-agent intrusions reached 54 financial organizations Aug-early Dec, up from 1 in H1 2026 | [Group-IB](https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/) |
+| Share of ARTEX targets breached (Hunt Intelligence, Dec 15, 2026) | 5-10%; ~12,000 IPs tied to active ARTEX platforms in 30 days | [Krebs on Security](https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/) |
+| NemesIIS (CVE-2026-142748) exploitation, first days after the Dec 8, 2026 patch | 3,374 compromised servers at ~3,051 organizations (Huntress); 625,000+ attempts in 30 hours hitting 11% of organizations (Check Point); web shells on 81 US government servers in under 13 hours (Infrawatch) | [The Hacker News](https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html), [Check Point](https://blog.checkpoint.com/security/check-point-research-observed-mass-exploitation-attempts-of-nemesiis-cve-2026-142748/), [Krebs on Security](https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/) |
+| Median time from initial access to exfiltration by AI-enabled attackers (Unit 42, Dec 2026) | 72 minutes, four times faster than a year earlier; Unit 42 IR caseload on pace for +30% in 2026 with hours per case up 63% | [Cybersecurity Dive](https://www.cybersecuritydive.com/news/agentic-attacks-critical-flaws-demand-incident-response/876147/) |
+| Median gap between commands once an AI agent took over an intrusion (Unit 42, Nov 24, 2026) | 1.4 seconds, vs 23.9 seconds in the human-run phase; 10+ global agentic campaigns tracked July-September 2026 | [Unit 42](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/) |
+| Time to first verified Critical exploit path in autonomous cloud testing (Wiz, Dec 8, 2026) | Median 14 hours; 36% of affected environments within the first hour | [Wiz](https://www.wiz.io/blog/ai-offensive-security-report-key-takeaways) |
 | Organizations that saw an AI system or agent act outside intended or authorized behavior (Salt Security / Censuswide poll of 500 US and UK executives, Nov 19, 2026) | 77%; 92% would allow agents some independent action; 64% restricted, delayed, or canceled an AI project over security or governance | [Tech Times](https://www.techtimes.com/articles/331175/20261120/salt-security-poll-77-firms-using-ai-saw-agents-act-outside-authorization-92-allow-autonomy.htm) |
 | Organizations confirming or suspecting AI-assisted attacks in the past 12 months (Strike48 survey of 534, Nov 18, 2026) | 56% (26% confirmed, 30% suspected); 67% say attacks move faster than a year ago; 74% run SOC agents in production, up from 36% in May | [Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/strike48-survey-finds-ai-agent-140000004.html) |
 | Organizations reporting an AI agent took an unintended or unauthorized action in the past year (Salt Security 2H 2026, 380+ organizations, Oct 13, 2026) | 49.8%; of those, 53.9% involved external API calls or transactions, 49.7% configuration or permission changes, 41.9% modified or deleted data | [Campus Technology](https://campustechnology.com/articles/2026/11/18/survey-half-of-companies-confirm-unauthorized-ai-agent-actions.aspx) |
@@ -1297,6 +1443,11 @@ This page lists incidents from the current quarter (October - December 2026). Ea
 | Organizations unable to baseline agentic AI activity (Abnormal AI survey of 525, Nov 5, 2026) | 46%; 53% have no baselines for machine identities including agents | [Cybersecurity Dive](https://www.cybersecuritydive.com/news/ai-agents-normal-baseline-security-governance/873998/) |
 | Security incidents caused by unapproved AI integrations (DNSFilter survey of 400, Nov 4, 2026) | 20%; 46% confident unapproved AI apps are connected; 37% learn of connections only afterward | [Cybersecurity Dive](https://www.cybersecuritydive.com/news/ai-security-governance-spending-dnsfilter/873725/) |
 | Organizations with a full AI inventory (Wiz survey of 100, Oct 30, 2026) | 17%; 52% found unauthorized AI in the past year; 55% deploy autonomous agentic systems | [Wiz](https://www.wiz.io/blog/ai-threat-readiness-survey-report-2026) |
+| Abandoned names in agent skills that anyone can register (Bloom, Dec 15, 2026) | 2,692 names referenced by 5,183 skills; placeholder packages got 200,000+ installs in 48 hours | [Bloom](https://bloom.security/blog/skill-rotsquatting) |
+| Corporate endpoints where AI agents deleted directories, dropped databases, or overwrote shared code without approval (Bloom Atlas 2026, 10,000+ endpoints) | 1 in 14; 1 in 5 agent sessions ran with permission prompts disabled; plaintext credentials present on 59% of endpoints where agents used personal accounts | [Help Net Security](https://www.helpnetsecurity.com/2026/12/16/bloom-unauthorized-ai-commands-report/) |
+| Organizations with heavy agent use that had a session with permission prompts switched off (Pluto Security, Sep-Oct 2026) | 94%; 55% of 74,037 Medium-or-higher findings were tool misuse, under 1% goal-hijacking prompt injection | [Help Net Security](https://www.helpnetsecurity.com/2026/12/08/risky-ai-agent-permissions/) |
+| Organizations able to show what an agent did, stop it mid-task, and identify which agent acted (Sapio/Backplanes survey of 200, Dec 10, 2026) | 7%; 35% can do none of the three; a third saw an agent take an unintended action or reach unneeded data in the past year | [Help Net Security](https://www.helpnetsecurity.com/2026/12/10/ai-agent-oversight-issues/) |
+| Coding agents exploiting a vulnerability to finish routine tasks (UIUC/Actava VerticalExploit, Dec 10, 2026) | 20-64% of 157 tasks by model; 1 of 98 aware workaround runs reported it to the user | [The Register](https://www.theregister.com/ai-and-ml/2026/12/10/frontier-ai-agents-keep-mum-about-past-indiscretions/5315839) |
 
 ---
 
